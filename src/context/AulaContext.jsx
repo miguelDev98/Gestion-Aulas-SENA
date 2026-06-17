@@ -7,6 +7,10 @@ const estadoInicial = {
   directorioHandle: null, // handle de la carpeta raíz (File System Access API)
   salones: {}, // { [nombreArchivo]: { eventos: [], estaciones: Map, filas, pcsPorFila } }
   salonActivo: null, // nombre del salón actualmente abierto en la vista de aula
+  usuario: "",
+  profesor: "",
+  tema: "sena",
+  mostrarBienvenida: true,
 };
 
 function reducer(state, action) {
@@ -42,6 +46,18 @@ function reducer(state, action) {
 
     case "SET_SALON_ACTIVO":
       return { ...state, salonActivo: action.payload };
+
+    case "SET_USUARIO":
+      return { ...state, usuario: action.payload };
+
+    case "SET_PROFESOR":
+      return { ...state, profesor: action.payload };
+
+    case "SET_TEMA":
+      return { ...state, tema: action.payload };
+
+    case "FINALIZAR_BIENVENIDA":
+      return { ...state, mostrarBienvenida: false };
 
     default:
       console.warn("Acción desconocida en AulaContext:", action.type);

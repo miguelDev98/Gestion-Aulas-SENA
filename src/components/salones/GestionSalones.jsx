@@ -151,110 +151,146 @@ export default function GestionSalones() {
   }
 
   return (
-    <div className="max-w-xl mx-auto mt-10 p-6 space-y-6">
-      <h1 className="text-2xl font-semibold text-gray-800">
-        Gestión de salones
-      </h1>
+    <div className="min-h-screen bg-gradient-to-br from-[#eef7f0] via-white to-[#f7f3e6] px-4 py-10">
+      <div className="mx-auto max-w-5xl rounded-3xl border border-[#dfeee3] bg-white shadow-xl">
+        <div className="grid gap-0 md:grid-cols-[1fr_1.1fr]">
+          <div className="bg-gradient-to-br from-[#0b5f3c] via-[#15824f] to-[#56a66b] p-8 text-white md:p-10">
+            <p className="text-xs uppercase tracking-[0.3em] text-emerald-100">
+              SENA
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold">Gestión de salones</h1>
+            <p className="mt-3 text-sm text-emerald-50">
+              Selecciona la carpeta donde se guardarán los salones y comienza a organizar el aula.
+            </p>
 
-      {error && (
-        <div className="p-3 bg-red-50 border border-red-200 rounded text-red-700 text-sm">
-          {error}
-        </div>
-      )}
-
-      {!state.directorioHandle ? (
-        <button
-          onClick={handleElegirCarpeta}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-        >
-          Elegir carpeta de trabajo
-        </button>
-      ) : (
-        <div className="space-y-6">
-          <div className="text-sm text-green-700 bg-green-50 border border-green-200 rounded p-3">
-            Carpeta conectada correctamente.
+            <div className="mt-8 rounded-2xl bg-white/10 p-4 backdrop-blur-sm">
+              <p className="text-xs uppercase tracking-[0.25em] text-emerald-100">
+                Ruta de trabajo
+              </p>
+              <p className="mt-2 text-sm font-medium">
+                {state.directorioHandle ? "Carpeta conectada" : "Sin carpeta seleccionada"}
+              </p>
+            </div>
           </div>
 
-          {salonesDisponibles.length > 0 && (
-            <div>
-              <h2 className="font-medium text-gray-700 mb-2">
-                Salones existentes
-              </h2>
-              <ul className="space-y-2">
-                {salonesDisponibles.map((nombre) => (
-                  <li key={nombre}>
-                    <button
-                      onClick={() => handleAbrirSalonExistente(nombre)}
-                      className="w-full text-left px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg"
-                    >
-                      {nombre}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div className="p-8 md:p-10">
+            {error && (
+              <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                {error}
+              </div>
+            )}
 
-          <form onSubmit={handleCrearSalon} className="space-y-4 border-t pt-6">
-            <h2 className="font-medium text-gray-700">Crear salón nuevo</h2>
-
-            <div>
-              <label className="block text-sm text-gray-600 mb-1">
-                Nombre del salón
-              </label>
-              <input
-                type="text"
-                value={nombreSalon}
-                onChange={(e) => setNombreSalon(e.target.value)}
-                placeholder="ej. salon-301"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm text-gray-600 mb-1">
-                Número de filas
-              </label>
-              <input
-                type="number"
-                min="1"
-                value={numFilas}
-                onChange={(e) => handleNumFilasChange(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label className="block text-sm text-gray-600 mb-1">
-                PCs por fila
-              </label>
-              {pcsPorFila.map((cantidad, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <span className="text-sm text-gray-500 w-16">
-                    Fila {index + 1}
-                  </span>
-                  <input
-                    type="number"
-                    min="1"
-                    value={cantidad}
-                    onChange={(e) =>
-                      handlePcsFilaChange(index, e.target.value)
-                    }
-                    className="flex-1 px-3 py-2 border border-gray-300 rounded-lg"
-                  />
+            {!state.directorioHandle ? (
+              <div className="flex h-full flex-col justify-center">
+                <div className="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50 p-8 text-center">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-sm">
+                    <span className="text-2xl font-semibold text-emerald-700">📁</span>
+                  </div>
+                  <h2 className="mt-4 text-xl font-semibold text-slate-800">
+                    Elige una carpeta de trabajo
+                  </h2>
+                  <p className="mt-2 text-sm text-slate-500">
+                    Aquí se guardarán todos los salones y registros del aula.
+                  </p>
+                  <button
+                    onClick={handleElegirCarpeta}
+                    className="mt-6 inline-flex items-center rounded-xl bg-[#0b5f3c] px-5 py-3 font-semibold text-white transition hover:bg-[#0a5031]"
+                  >
+                    Seleccionar carpeta
+                  </button>
                 </div>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+                  ✅ Carpeta conectada correctamente.
+                </div>
 
-            <button
-              type="submit"
-              className="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
-            >
-              Crear salón
-            </button>
-          </form>
+                {salonesDisponibles.length > 0 && (
+                  <div>
+                    <h2 className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
+                      Salones existentes
+                    </h2>
+                    <div className="grid gap-2">
+                      {salonesDisponibles.map((nombre) => (
+                        <button
+                          key={nombre}
+                          onClick={() => handleAbrirSalonExistente(nombre)}
+                          className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
+                        >
+                          <span className="font-medium text-slate-700">{nombre}</span>
+                          <span className="text-xs text-slate-500">Abrir</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <form onSubmit={handleCrearSalon} className="space-y-4 rounded-2xl border border-slate-200 p-5">
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
+                    Crear salón nuevo
+                  </h2>
+
+                  <div>
+                    <label className="mb-1 block text-sm text-slate-600">
+                      Nombre del salón
+                    </label>
+                    <input
+                      type="text"
+                      value={nombreSalon}
+                      onChange={(e) => setNombreSalon(e.target.value)}
+                      placeholder="ej. salon-301"
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-sm text-slate-600">
+                      Número de filas
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      value={numFilas}
+                      onChange={(e) => handleNumFilasChange(e.target.value)}
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="mb-1 block text-sm text-slate-600">
+                      PCs por fila
+                    </label>
+                    {pcsPorFila.map((cantidad, index) => (
+                      <div key={index} className="flex items-center gap-3">
+                        <span className="w-16 text-sm text-slate-500">
+                          Fila {index + 1}
+                        </span>
+                        <input
+                          type="number"
+                          min="1"
+                          value={cantidad}
+                          onChange={(e) =>
+                            handlePcsFilaChange(index, e.target.value)
+                          }
+                          className="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full rounded-xl bg-[#0b5f3c] px-4 py-3 font-semibold text-white transition hover:bg-[#0a5031]"
+                  >
+                    Crear salón
+                  </button>
+                </form>
+              </div>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
